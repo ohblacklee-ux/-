@@ -1,0 +1,12 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+sqlalchemy==2.0.41
+aiosqlite==0.21.0
+greenlet==3.2.4
+psycopg[binary]==3.2.13
+redis==6.0.0
+apscheduler==3.11.0
+httpx==0.28.1
+pydantic-settings==2.9.1
+akshare==1.16.77
+python-dotenv==1.0.1

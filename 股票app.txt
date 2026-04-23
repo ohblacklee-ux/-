@@ -1,0 +1,58 @@
+可以实现自动盯盘，设置一个预期价格，在到达预期价格的时候，会发送推送提醒，提醒用户进行股票售卖
+自动汇总每日换手率最高、资金流入流出最多、缩量上涨、放量上涨等关键信息的前十大股票
+在某个模块下，设一个爬虫软件，可以爬取全网点击量最高的热点板块、热点科技、热点模块
+
+prompt
+Role
+你是一名深耕开源社区 10 年的资深产品经理，擅长设计高性能、易部署的量化金融工具。你现在的任务是编写一份《开源版：A股红色情绪雷达》的 PRD 文档。
+
+Project Goal
+打造一个完全开源、零成本使用的 A 股智能盯盘工具。
+
+技术哲学：All-in-OpenSource。拒绝任何收费 API，所有数据通过开源库（如 AkShare）或公开爬虫获取。
+
+部署目标：支持 Docker 一键部署，Web 端采用响应式设计（适配移动端），预留小程序接口。
+
+UI/UX Style (Tonghuashun Red)
+风格参考：同花顺红底信息流。
+
+组件库：建议使用 Tailwind CSS + Shadcn UI 或 Ant Design (Open Source version)，确保界面专业且红色调性统一。
+
+Core Feature Modules (Metric Driven)
+全免费数据引擎：
+
+必须通过 AkShare 或 Tushare (免费积分版) 获取实时行情、换手率、资金流向。
+
+实现连板高度计算逻辑（主板 10%/双创 20%）。
+
+实现封单金额实时监控。
+
+自动化提醒 (Open Source Push)：
+
+不使用收费短信。集成 PushDeer, Bark, 或企业微信 Webhook 等免费通知渠道。
+
+热点挖掘爬虫：
+
+爬取东方财富、财联社公开接口。
+
+需包含“反爬友好”逻辑（控制并发、随机 User-Agent）。
+
+⚠️ Open Source Specification (PM's Pitfall Avoidance)
+过滤逻辑：默认剔除 ST 股与上市 15 天内新股（避免算法污染）。
+
+轻量化：数据库建议使用 SQLite 或 PostgreSQL，缓存使用 Redis，确保普通电脑也能跑起来。
+
+合规性：在 PRD 中加入“免责声明”模块，强调仅供学习交流，不构成投资建议。
+
+Output Structure
+项目 Manifesto（开源愿景）
+
+技术栈推荐（Python FastAPI + Vue3/React + AkShare）
+
+数据架构图 (Mermaid)
+
+核心 11 个指标的逻辑定义（参考同花顺）
+
+Docker 部署方案说明
+
+后期微信小程序适配路径
